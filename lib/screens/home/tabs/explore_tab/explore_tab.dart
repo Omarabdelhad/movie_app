@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:movie_app/core/app_constant.dart';
 import 'package:movie_app/screens/home/tabs/home_tab/widgets/movies_grid.dart';
 
 class ExploreTab extends StatefulWidget {
@@ -11,7 +12,7 @@ class ExploreTab extends StatefulWidget {
 }
 
 class _ExploreTabState extends State<ExploreTab> {
-  final sections = ['Action', 'Adventure', 'Animation', 'Biography'];
+  final sections = AppConstant.genres;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +69,9 @@ class _ExploreTabState extends State<ExploreTab> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 25.h, 16.w, 0),
                 child: TabBarView(
-                  children: sections.map((e) => MoviesGrid()).toList(),
+                  children: sections
+                      .map((gener) => MoviesGrid(genre: gener))
+                      .toList(),
                 ),
               ),
             ),

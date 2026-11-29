@@ -1,33 +1,62 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/app_routes.dart';
-import 'package:movie_app/screens/home/tabs/home_tab/models/movie_model.dart';
+import 'package:movie_app/screens/home/models/movies_model.dart';
+import 'package:movie_app/view_model/cubit/movies_cubit.dart';
+import 'package:movie_app/view_model/cubit/movies_states.dart';
 import 'package:movie_app/screens/home/tabs/home_tab/widgets/movies_cards.dart';
 
 class MoviesGrid extends StatelessWidget {
-  const MoviesGrid({super.key});
+  final String genre;
+  const MoviesGrid({super.key, required this.genre});
 
   @override
   Widget build(BuildContext context) {
-    final movies = MovieModel.movies;
-    return GridView.builder(
-      itemCount: movies.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 20.w,
-        mainAxisSpacing: 8.h,
-        childAspectRatio: .7,
+    return BlocProvider(
+      create: (context) => MoviesCubit()..getGenreMovies(genre),
+      child: BlocBuilder<MoviesCubit, MoviesStates>(
+        builder: (context, state) {
+          if (state is LoadingState) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (state is FailureState) {
+            return Center(child: Text(state.errorMessage));
+          }
+
+          if (state is SuccessState) {
+            final movies = state.genreMovies;
+
+            if (movies.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            return GridView.builder(
+              itemCount: movies.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 20.w,
+                mainAxisSpacing: 8.h,
+                childAspectRatio: .7,
+              ),
+              itemBuilder: (context, index) {
+                return MoviesCards(
+                  movie: movies[index],
+                  onTap: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.movieDetails,
+                      arguments: movies[index],
+                    );
+                  },
+                );
+              },
+            );
+          }
+
+          return const SizedBox();
+        },
       ),
-      itemBuilder: (context, index) {
-        return MoviesCards(
-          movie: movies[index],
-          onTap: () {
-            Navigator.of(
-              context,
-            ).pushNamed(AppRoutes.movieDetails, arguments: movies[index]);
-          },
-        );
-      },
     );
   }
 }

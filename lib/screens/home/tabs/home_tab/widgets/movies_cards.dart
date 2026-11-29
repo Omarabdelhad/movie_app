@@ -3,10 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:movie_app/core/app_assets.dart';
 import 'package:movie_app/core/app_colors.dart';
+import 'package:movie_app/screens/home/models/movies_model.dart';
 import 'package:movie_app/screens/home/tabs/home_tab/models/movie_model.dart';
 
 class MoviesCards extends StatelessWidget {
-  final MovieModel movie;
+  final Movies movie;
   final VoidCallback? onTap;
   const MoviesCards({super.key, required this.movie, required this.onTap});
 
@@ -18,7 +19,7 @@ class MoviesCards extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
         child: Stack(
           children: [
-            Positioned.fill(child: Image.asset(movie.image, fit: BoxFit.cover)),
+            Positioned.fill(child: Image.network(movie.largeCoverImage??'', fit: BoxFit.cover)),
             Positioned(
               top: 8.h,
               left: 8.w,
