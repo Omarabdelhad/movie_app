@@ -37,6 +37,8 @@ dependencies:
   flutter_svg: ^2.3.4
   flutter_screenutil: ^5.9.3
   carousel_slider: ^5.1.2
+  shared_preferences: ^2.5.6
+  flutter_native_splash: ^2.4.8
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -47,11 +49,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
+  flutter_native_splash: ^2.4.8
 flutter:
 
   # The following line ensures that the Material Icons font is
@@ -63,6 +61,8 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/logo/
+    - assets/onboarding/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
