@@ -8,6 +8,9 @@ import 'package:movie_app/core/app_assets.dart';
 import 'package:movie_app/core/app_colors.dart';
 import 'package:movie_app/core/app_constant.dart';
 import 'package:movie_app/core/app_routes.dart';
+import 'package:movie_app/core/remote/api/api_manager.dart';
+import 'package:movie_app/data/datasource_impl/movies_api_dao_impl.dart';
+import 'package:movie_app/data/reopsitory_impi/movies_repo_impl.dart';
 import 'package:movie_app/screens/home/tabs/home_tab/widgets/movies_cards.dart';
 import 'package:movie_app/view_model/cubit/movies_cubit.dart';
 import 'package:movie_app/view_model/cubit/movies_states.dart';
@@ -31,7 +34,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => MoviesCubit()
+      create: (context) => MoviesCubit(MoviesRepoImpl(MoviesApiDaoImpl(ApiManager())))
         ..getCarouselMovies()
         ..getGenreMovies(genre),
       child: SingleChildScrollView(

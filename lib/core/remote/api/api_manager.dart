@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:movie_app/core/end_points.dart';
-import 'package:movie_app/screens/home/models/movies_model.dart';
+import 'package:movie_app/data/models/movies_model.dart';
 
-abstract class ApiManager {
-  static final Dio dio = Dio();
-  static Future<MoviesModel> getMovies({
+ class ApiManager {
+   final Dio dio = Dio();
+   Future<MoviesModel> getMovies({
     String? genre,
     String? sortBy,
     int limit = 20,
@@ -13,8 +13,8 @@ abstract class ApiManager {
       EndPoints.listMovies,
       queryParameters: {
         'limit': limit,
-        if (genre != null) 'genre': genre,
-        if (sortBy != null) 'sort_by': sortBy,
+       'genre': genre,
+         'sort_by': sortBy,
       },
     );
 

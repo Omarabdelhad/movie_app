@@ -1,4 +1,4 @@
-import 'package:movie_app/screens/home/models/movies_model.dart';
+import 'package:movie_app/data/models/movies_model.dart';
 
 abstract class MoviesStates {}
 
