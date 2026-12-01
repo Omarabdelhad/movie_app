@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:movie_app/core/remote/api/api_manager.dart';
 import 'package:movie_app/data/models/movies_model.dart';
 import 'package:movie_app/repository/movies_repo_inter.dart';
 import 'package:movie_app/view_model/cubit/movies_states.dart';
-
+@injectable
 class MoviesCubit extends Cubit<MoviesStates> {
   MoviesCubit(this.moviesRepoInter) : super(LoadingState());
   MoviesRepoInter moviesRepoInter;

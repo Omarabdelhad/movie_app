@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie_app/core/DI/di.dart';
 import 'package:movie_app/core/app_routes.dart';
 import 'package:movie_app/core/remote/api/api_manager.dart';
 import 'package:movie_app/data/datasource_impl/movies_api_dao_impl.dart';
@@ -16,7 +17,7 @@ class MoviesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => MoviesCubit(MoviesRepoImpl(MoviesApiDaoImpl(ApiManager())))..getGenreMovies(genre),
+      create: (context) => getIt.get<MoviesCubit>()..getGenreMovies(genre),
       child: BlocBuilder<MoviesCubit, MoviesStates>(
         builder: (context, state) {
           if (state is LoadingState) {
