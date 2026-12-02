@@ -6,4 +6,6 @@ class AppRoutes {
   static const String forget = '/forget';
   static const String details = '/details';
   static const String testHome = '/testHome';
+  static const String updateProfile = '/updateProfile';
+  static const String movieDetails = '/movieDetails';
 }
