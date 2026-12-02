@@ -4,6 +4,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:movie_app/core/app_routes.dart';
 import 'package:movie_app/core/app_theme.dart';
+import 'package:movie_app/screens/auth/forget_pass/forget_pass_screen.dart';
+import 'package:movie_app/screens/auth/home.dart';
+import 'package:movie_app/screens/auth/login/login_screen.dart';
+import 'package:movie_app/screens/auth/register/register_screen.dart';
+import 'package:movie_app/screens/movie_deatails/movie_details_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+import 'package:movie_app/core/DI/di.dart';
+import 'package:movie_app/core/app_routes.dart';
+import 'package:movie_app/core/app_theme.dart';
 import 'package:movie_app/screens/home/home_screen.dart';
 import 'package:movie_app/screens/home/movie_details/movie_details.dart';
 import 'package:movie_app/screens/home/tabs/profile_tab/widgets/update_profile.dart/update_profile_screen.dart';
@@ -24,8 +41,10 @@ void main() async {
   FlutterNativeSplash.remove();
 
   runApp(MyApp(initialRoute: initialRoute, prefs: prefs));
+void main() {
+    configureDependencies();  
+  runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   final String initialRoute;
   final SharedPreferences prefs;
@@ -51,6 +70,8 @@ class MyApp extends StatelessWidget {
             AppRoutes.home: (context) => const HomeScreen(),
             AppRoutes.updateProfile: (context) => const UpdateProfileScreen(),
             AppRoutes.movieDetails: (context) => const MovieDetails(),
+            AppRoutes.register:(context)=>RegisterScreen(),
+          AppRoutes.login:(context)=>LoginScreen(),
           },
         );
       },
