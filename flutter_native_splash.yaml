@@ -1,0 +1,38 @@
+flutter_native_splash:
+  # ─── General ───────────────────────────────────────────────────────────────
+  # Dark matte-black background matching the design
+  color: "#121312"
+
+  # Center logo: yellow play-icon inside circle (transparent background PNG)
+  image: assets/logo/Group 44.png
+
+  # Bottom branding: yellow "Route" logo
+  branding: assets/logo/Mask group.png
+  branding_mode: bottom
+
+  # Hide status/navigation bars for a fully-immersive look
+  fullscreen: true
+
+  # ─── Platform toggles ──────────────────────────────────────────────────────
+  android: true
+  ios: true
+  web: false
+
+  # ─── Android 12+ (API 31+) adaptive splash ─────────────────────────────────
+  # Android 12 always animates the launcher icon in a circle, so the icon must
+  # fit entirely inside the "safe zone" (66 dp out of 108 dp icon size ≈ 61 %).
+  # Using `image_full_screen: false` (default) keeps the icon correctly sized.
+  android_12:
+    # Same dark background
+    color: "#121312"
+
+    # Adaptive icon — the package will ensure it is padded correctly so the
+    # play-icon circle is never clipped by the Android 12 zoom animation.
+    image: assets/logo/Group 44.png
+
+    # Bottom branding on Android 12+
+    branding: assets/logo/Mask group.png
+    branding_mode: bottom
+
+    # Match the icon background layer to the overall splash background
+    icon_background_color: "#121312"
